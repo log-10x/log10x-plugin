@@ -1,20 +1,6 @@
 # Log10x
 
-Lower your Splunk, Datadog, Elastic, CloudWatch or ClickHouse log bill and keep every line. The 10x engine runs beside the log forwarder you already have, or in serverless on AWS and Azure, and compacts, tiers down or offloads logs pattern by pattern; this plugin gives your coding agent the controls: what each pattern costs and where it goes. Log data never reaches log10x.
-
-| Platform | Compact (lossless, in place) | Tier down (the platform's own cheaper tier) | Offload to your S3 |
-|---|---|---|---|
-| Splunk | 10x Splunk app expands at search time | | yes |
-| Elasticsearch, self-managed | 10x plugin expands at query time | frozen tier | yes |
-| OpenSearch | 10x plugin expands at query time | | yes |
-| Elastic Serverless | | cost-efficient tier | yes |
-| Datadog | | Flex Logs | yes |
-| CloudWatch | | Infrequent Access | yes |
-| Azure Monitor | | Basic tier | yes |
-| Coralogix | | Monitoring tier | yes |
-| ClickHouse, New Relic, Google Cloud, Dynatrace, Sumo Logic, Loki, LogScale, VictoriaLogs | | | yes |
-
-This plugin installs the Log10x MCP server (npm package [`log10x-mcp`](https://www.npmjs.com/package/log10x-mcp), source at [github.com/log-10x/log10x-mcp](https://github.com/log-10x/log10x-mcp), MIT) for Cursor, Grok Bot, Grok Build, Claude Code, Codex and Gemini CLI. The server runs on the machine the agent runs on, over stdio, started with `npx` and pinned to one release. Documentation: [doc.log10x.com/apps/mcp](https://doc.log10x.com/apps/mcp/).
+Lower your Splunk, Datadog, Elastic, CloudWatch or ClickHouse log bill and keep every line. This plugin lets your coding agent see what each log pattern costs and choose where logs go. Log data never reaches log10x.
 
 ## Install
 
@@ -40,9 +26,29 @@ gemini extensions install https://github.com/log-10x/log10x-plugin
 
 Cursor and Grok install it from their own marketplaces.
 
-## Without an account
+Then ask the agent: "Which log patterns cost the most?"
 
-The server starts read-only against the public Log10x demo dataset. Nothing needs configuring. The tool that writes engine policy is not available in this mode.
+The server starts read-only on a public demo dataset, with nothing to configure.
+
+## What it can do on each platform
+
+The 10x engine runs beside the log forwarder you already have, or in serverless on AWS and Azure.
+
+| Platform | Compact (lossless, in place) | Tier down (the platform's own cheaper tier) | Offload to your S3 |
+|---|---|---|---|
+| Splunk | 10x Splunk app expands at search time | | yes |
+| Elasticsearch, self-managed | 10x plugin expands at query time | frozen tier | yes |
+| OpenSearch | 10x plugin expands at query time | | yes |
+| Elastic Serverless | | cost-efficient tier | yes |
+| Datadog | | Flex Logs | yes |
+| CloudWatch | | Infrequent Access | yes |
+| Azure Monitor | | Basic tier | yes |
+| Coralogix | | Monitoring tier | yes |
+| ClickHouse, New Relic, Google Cloud, Dynatrace, Sumo Logic, Loki, LogScale, VictoriaLogs | | | yes |
+
+## What it installs
+
+The plugin installs the [Log10x MCP server](https://github.com/log-10x/log10x-mcp) (npm package [`log10x-mcp`](https://www.npmjs.com/package/log10x-mcp), MIT). The server runs on the agent's machine over stdio, started with `npx` and pinned to one release. [Documentation](https://doc.log10x.com/apps/mcp/)
 
 ## With an account
 
