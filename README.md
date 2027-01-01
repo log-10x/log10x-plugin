@@ -48,7 +48,7 @@ The 10x engine runs beside the log forwarder you already have, or in serverless 
 
 ## What it installs
 
-The [Log10x MCP server](https://github.com/log-10x/log10x-mcp) (npm package [`log10x-mcp`](https://www.npmjs.com/package/log10x-mcp), MIT). It runs on the agent's machine over stdio, started with `npx` and pinned to one release. [Documentation](https://doc.log10x.com/apps/mcp/)
+The plugin installs the [Log10x MCP server](https://github.com/log-10x/log10x-mcp) (npm package [`log10x-mcp`](https://www.npmjs.com/package/log10x-mcp), MIT). The server runs on the agent's machine over stdio, started with `npx` and pinned to one release. [Documentation](https://doc.log10x.com/apps/mcp/)
 
 ## With an account
 
